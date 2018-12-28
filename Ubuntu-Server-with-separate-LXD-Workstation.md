@@ -1,4 +1,6 @@
-I have a nice server in my shed, which I like to use to have a separate workstation connected to my shed-TV.
+I have a nice server in my [shed](https://en.wikipedia.org/wiki/Shed), I like to use this to run a separated workstation connected to the shed-tv. The workstation is run under Linux Container (Secure by design from server) and I can limit the workstation cpu usage and memory. 
+
+Workstation needs full graphical capability (a display manager and a desktop environment) so I used ContainerBox as set-up as per below.
 
 ## Installation of Host Server
 Using ubuntu-18.04.1.0-live-server-amd64.iso
@@ -130,6 +132,6 @@ killall pulseaudio
 ```
 
 
-### Other
+### Other Notes
 Real install on a 'bare metal' server with rough notes collected. The above examples completed using KVM virtualized server (running on the server - turtles all the way down). 
 
