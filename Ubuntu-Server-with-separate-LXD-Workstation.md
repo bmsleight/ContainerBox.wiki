@@ -52,7 +52,9 @@ This takes a while, about 45 mins.
 
 Worth making a snapshot of the new install
 
+```
 ContainerBox snapshot shedtv create NewInstall
+```
 
 ## Set Up X-Windows
 
