@@ -1,6 +1,6 @@
 I have a nice server in my shed, which I like to use to have a separate workstation connected to my shed-TV.
 
-## Installation 
+## Installation of Host Server
 Using ubuntu-18.04.1.0-live-server-amd64.iso
 ![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot_shed-server_2018-12-28_14%3A16%3A13.png)
 
@@ -40,7 +40,7 @@ cd ContainerBox
 ./install.sh
 ```
 
-## Set up the workstation
+## Installation of the workstation
 
 `ContainerBox create -n shedtv -t ubuntu`
 
@@ -56,7 +56,7 @@ Worth making a snapshot of the new install
 ContainerBox snapshot shedtv create NewInstall
 ```
 
-## Set Up X-Windows
+## Set Up Minimal X-Windows on Host Server
 
 ```
 sudo apt-get install xorg xserver-xephyr openbox 
@@ -113,6 +113,8 @@ ContainerBox start -n shedtv -f yes
 Do not forget user main, not ubuntu
 
 ![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot_shed-server_2018-12-28_17%3A41%3A38.png)
+
+Enjoy!
 
 ## Troubleshooting
 
