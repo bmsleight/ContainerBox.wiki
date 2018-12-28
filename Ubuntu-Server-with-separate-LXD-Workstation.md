@@ -13,27 +13,31 @@ Plain install
 
 ![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot%20from%202018-12-28%2014-38-38.png)
 
-Need to migrate to the snap version of lxd
+Need to migrate to the snap version of lxd  
 `sudo lxd.migrate`
 
-And set up lxd
+And set up lxd  
 `lxd init`
 ![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot%20from%202018-12-28%2014-45-04.png)
 
-Find default route device and add it to macvlan
+Find default route device and add it to macvlan  
 `ip route show default 0.0.0.0/0`
 
 ![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot%20from%202018-12-28%2014-51-43.png)
 
-`lxc profile device set default eth0 nictype macvlan`
-`lxc profile device set default eth0 parent ens3`
+```
+lxc profile device set default eth0 nictype macvlan
+lxc profile device set default eth0 parent ens3
+```
 
 Install ContainerBox
 
-`cd ~`
-`git clone https://github.com/AlexandreDey/ContainerBox.git`
-`cd ContainerBox`
-`./install.sh`
+```
+cd ~
+git clone https://github.com/AlexandreDey/ContainerBox.git  
+cd ContainerBox
+./install.sh
+```
 
 ## Set up the workstation
 
@@ -42,4 +46,41 @@ Install ContainerBox
 ![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot%20from%202018-12-28%2014-59-49%20(edit).png)
 
 This takes a while, about 45 mins. 
+
+![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot%20from%202018-12-28%2016-49-56.png)
+
+Worth making a snapshot of the new install
+
+ContainerBox snapshot shedtv create NewInstall
+
+## Set Up X-Windows
+
+```
+sudo apt-get install xorg xserver-xephyr openbox 
+```
+![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot%20from%202018-12-28%2017-02-17.png)
+
+Set up so that openbox runs when starting x. (Plain x-windows, without a window manager did not work for me).
+```
+echo "exec openbox-session" >~/.xinitrc
+```
+
+We going to need xterm within open-box
+```
+sudo apt-get install xterm
+sudo update-alternatives --config x-terminal-emulator
+```
+![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot%20from%202018-12-28%2017-30-55.png)
+
+## Fix some things in the Workstation
+```
+lxc exec shedtvtest /bin/bash
+passwd main
+su main -c /bin/bash
+mkdir /home/main/.ContainerBox
+exit
+exit
+```
+
+![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot%20from%202018-12-28%2017-22-15.png)
 
