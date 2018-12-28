@@ -126,4 +126,6 @@ killall pulseaudio
 ```
 
 
+### Other
+Real install on a 'bare metal' server with rough notes collected. The above examples completed using KVM virtualized server (running on the server - turtles all the way down). 
 
