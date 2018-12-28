@@ -72,9 +72,17 @@ sudo update-alternatives --config x-terminal-emulator
 ```
 ![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot%20from%202018-12-28%2017-30-55.png)
 
+## Set up Audio in Server and Workstation
+```
+sudo apt-get install pulseaudio
+ContainerBox config sound shedtv pa_enable
+```
+
+![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot%20from%202018-12-28%2017-56-59.png)
+
 ## Fix some things in the Workstation
 ```
-lxc exec shedtvtest /bin/bash
+lxc exec shedtv /bin/bash
 passwd main
 su main -c /bin/bash
 mkdir /home/main/.ContainerBox
@@ -83,4 +91,21 @@ exit
 ```
 
 ![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot%20from%202018-12-28%2017-22-15.png)
+
+## Startx
+```
+startx  
+```
+
+Then just right-click, select Terminal Emulator
+```
+ContainerBox start -n shedtv -f yes 
+```
+![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot_shed-server_2018-12-28_17%3A38%3A12.png)
+
+![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot_shed-server_2018-12-28_17%3A41%3A09.png)
+
+Do not forget user main, not ubuntu
+
+![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot_shed-server_2018-12-28_17%3A41%3A38.png)
 
