@@ -1,6 +1,7 @@
 I have a nice server in my shed, which I like to use to have a separate workstation connected to my shed-TV.
 
-## Installation Using ubuntu-18.04.1.0-live-server-amd64.iso
+## Installation 
+Using ubuntu-18.04.1.0-live-server-amd64.iso
 ![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot_shed-server_2018-12-28_14%3A16%3A13.png)
 
 Plain install
@@ -93,9 +94,11 @@ exit
 ![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot%20from%202018-12-28%2017-22-15.png)
 
 ## Startx
+From the server, (not via ssh), login on tty1 and then issue following command
 ```
 startx  
 ```
+![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot_shed-server_2018-12-28_18%3A08%3A08.png)
 
 Then just right-click, select Terminal Emulator
 ```
@@ -108,4 +111,19 @@ ContainerBox start -n shedtv -f yes
 Do not forget user main, not ubuntu
 
 ![](https://raw.githubusercontent.com/bmsleight/ContainerBox/master/doc/screenshot/Screenshot_shed-server_2018-12-28_17%3A41%3A38.png)
+
+## Troubleshooting
+
+* Black screen inside x-windows, no login screen, try:-
+```
+lxc stop shedtv
+lxc start shedtv
+```
+
+* Problems with PulseAudio, try:-
+```
+killall pulseaudio
+```
+
+
 
